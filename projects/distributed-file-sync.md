@@ -23,15 +23,7 @@ A 3-node distributed storage cluster designed for resilient file replication, st
 - Demonstrated end-to-end authenticated replication without single points of failure.
 
 ## System Architecture
-```mermaid
-flowchart LR
-    Client["CLI / Client (JWT + mTLS)"] -->|gRPC| N1["Node 1 (Primary)"]
-    N1 <-->|Anti-Entropy Gossip| N2["Node 2 (Replica)"]
-    N2 <-->|Anti-Entropy Gossip| N3["Node 3 (Replica)"]
-    N1 <-->|Anti-Entropy Gossip| N3
-    N1 --> Disk1[("Atomic SHA-256 Storage")]
 
-## System Architecture
 ```mermaid
 flowchart LR
     Client["CLI / Client (JWT + mTLS)"] -->|gRPC| N1["Node 1 (Primary)"]
@@ -39,7 +31,4 @@ flowchart LR
     N2 <-->|Anti-Entropy Gossip| N3["Node 3 (Replica)"]
     N1 <-->|Anti-Entropy Gossip| N3
     N1 --> Disk1[("Atomic SHA-256 Storage")]
-flowchart LR
-    Mininet["Mininet + Open vSwitch (OF 1.3)"] -->|Telemetry| Ryu["Ryu SDN Controller"]
-    Ryu -->|Structured Logs| PG[("PostgreSQL")]
-    Ryu -->|REST Webhook| SF["Salesforce Org (FeefoPlayground)"]
+```

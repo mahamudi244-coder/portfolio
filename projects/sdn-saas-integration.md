@@ -18,9 +18,12 @@ An Intent-Based Networking (IBN) telemetry pipeline bridging programmable softwa
 ## Outcomes
 - Established an end-to-end, reproducible pipeline from OpenFlow switch telemetry to enterprise SaaS records.
 - Documented latency benchmarks and architectural trade-offs for bridging infrastructure-level SDN events with business-layer CRM automation.
-Telemetry Pipeline Architecture
-Mermaid
+
+## Telemetry Pipeline Architecture
+
+```mermaid
 flowchart LR
     Mininet["Mininet + Open vSwitch (OF 1.3)"] -->|Telemetry| Ryu["Ryu SDN Controller"]
     Ryu -->|Structured Logs| PG[("PostgreSQL")]
     Ryu -->|REST Webhook| SF["Salesforce Org (FeefoPlayground)"]
+```
