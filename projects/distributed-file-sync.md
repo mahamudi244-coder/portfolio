@@ -1,6 +1,8 @@
 ---
 title: "Fault-Tolerant Distributed File Synchronisation System"
 description: "3-node Go/gRPC storage cluster with mTLS (SPIFFE), JWT RBAC, SHA-256 atomic writes, and anti-entropy gossip sync."
+image: "/assets/images/distributed-file-sync-og.png"
+image_alt: "Architecture overview of the 3-node Go/gRPC storage cluster"
 ---
 
 # Fault-Tolerant Distributed File Synchronisation System
