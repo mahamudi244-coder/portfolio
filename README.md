@@ -8,6 +8,7 @@ Technical Analyst and Software Developer based in London, UK. 3x Salesforce Cert
 ## Featured Projects
 - **[Fault-Tolerant Distributed File Synchronisation System](projects/distributed-file-sync.md)** — 3-node Go/gRPC storage cluster with mTLS (SPIFFE), JWT RBAC, SHA-256 atomic writes, and anti-entropy gossip sync.
 - **[Programmable SDN & Enterprise SaaS Integration](projects/sdn-saas-integration.md)** — Intent-Based Networking telemetry pipeline integrating Mininet, Ryu (OpenFlow 1.3), PostgreSQL, and Salesforce workflows.
+- **[Enterprise CRM Automation & AI Data Extraction Schemas](projects/salesforce-ai-automation.md)** — AI underwriting schemas (98%+ precision) and Salesforce Process Builder-to-Flow migration (+20% throughput).
 
 ## Core Stack
 - **AI & CRM:** Agentforce, Prompt Builder, Einstein Trust Layer, Salesforce Flow, Apex, LWC, SOQL
