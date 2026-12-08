@@ -31,3 +31,34 @@ body {
 h1, h2, h3 {
   color: #0f172a;
 }
+
+/* Dark mode */
+body.dark-mode {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+  color: #f8fafc;
+}
+
+body.dark-mode a {
+  color: #38bdf8;
+}
+
+body.dark-mode .top-nav {
+  border-bottom-color: #334155;
+}
+
+#theme-toggle {
+  margin-left: auto;
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 2px 8px;
+  cursor: pointer;
+  color: inherit;
+  font-size: 0.85rem;
+}
