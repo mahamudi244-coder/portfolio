@@ -1,6 +1,10 @@
 theme: jekyll-theme-minimal
 title: Mahamud Ismail
 description: Technical Analyst & Software Developer | 3x Salesforce Certified
+social_image: /assets/images/og-preview.png
+
+plugins:
+  - jekyll-sitemap
 
 defaults:
   - scope:
