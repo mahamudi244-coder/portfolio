@@ -2,7 +2,7 @@
 
 BSc (Hons) Information Technology & Computing | 3x Salesforce Certified (Platform Developer I, Administrator, AI Associate) | Technical & Business Analysis
 
-- **CV:** [cv/Mahamud_Ismail_CV.pdf](cv/Mahamud_Ismail_CV.pdf)
+- **CV:** [cv/mahamud_Ismail_techCV9.pdf](cv/mahamud_Ismail_techCV9.pdf)
 - **GitHub:** https://github.com/mahamudi244-coder
 - **Languages:** English, Norwegian
 
