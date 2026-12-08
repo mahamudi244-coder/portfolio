@@ -1,3 +1,11 @@
+<nav class="top-nav">
+  <a href="./">Home</a>
+  <a href="cv/CV.html">CV</a>
+  <a href="projects/distributed-file-sync.html">Distributed File Sync</a>
+  <a href="projects/sdn-saas-integration.html">SDN &amp; SaaS</a>
+  <a href="projects/salesforce-ai-automation.html">Salesforce &amp; AI</a>
+</nav>
+
 # Mahamud Ismail — Technical Portfolio
 
 Technical Analyst and Software Developer based in London, UK. 3x Salesforce Certified (Administrator, Platform Developer I, AI Associate) with experience designing AI-driven data extraction schemas, Flow-led CRM automation, and distributed systems.
