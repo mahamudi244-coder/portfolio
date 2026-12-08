@@ -17,11 +17,11 @@
       </header>
       <section>
         <nav class="top-nav">
-          <a href="{{ "/" | relative_url }}">Home</a>
-          <a href="{{ "/cv/CV.html" | relative_url }}">CV</a>
-          <a href="{{ "/projects/distributed-file-sync.html" | relative_url }}">Distributed File Sync</a>
-          <a href="{{ "/projects/sdn-saas-integration.html" | relative_url }}">SDN &amp; SaaS</a>
-          <a href="{{ "/projects/salesforce-ai-automation.html" | relative_url }}">Salesforce &amp; AI</a>
+          <a href="{{ "/" | relative_url }}" class="{% if page.url == '/' %}active{% endif %}">Home</a>
+          <a href="{{ "/cv/CV.html" | relative_url }}" class="{% if page.url == '/cv/CV.html' %}active{% endif %}">CV</a>
+          <a href="{{ "/projects/distributed-file-sync.html" | relative_url }}" class="{% if page.url == '/projects/distributed-file-sync.html' %}active{% endif %}">Distributed File Sync</a>
+          <a href="{{ "/projects/sdn-saas-integration.html" | relative_url }}" class="{% if page.url == '/projects/sdn-saas-integration.html' %}active{% endif %}">SDN &amp; SaaS</a>
+          <a href="{{ "/projects/salesforce-ai-automation.html" | relative_url }}" class="{% if page.url == '/projects/salesforce-ai-automation.html' %}active{% endif %}">Salesforce &amp; AI</a>
           <button id="theme-toggle" type="button">Dark Mode</button>
         </nav>
 
