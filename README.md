@@ -1,17 +1,19 @@
-# Mahamud Ismail
+# Mahamud Ismail — Technical Portfolio
 
-BSc (Hons) Information Technology & Computing | 3x Salesforce Certified (Platform Developer I, Administrator, AI Associate) | Technical & Business Analysis
+Technical Analyst and Software Developer based in London, UK. 3x Salesforce Certified (Administrator, Platform Developer I, AI Associate) with experience designing AI-driven data extraction schemas, Flow-led CRM automation, and distributed systems.
 
-- **CV:** [cv/mahamud_Ismail_techCV9.pdf](cv/mahamud_Ismail_techCV9.pdf)
-- **GitHub:** https://github.com/mahamudi244-coder
-- **Languages:** English, Norwegian
+## Curriculum Vitae
+- [View Full CV (Markdown)](cv/CV.md)
 
-## Core Strengths
-- **Software & Systems:** Go, Python, JavaScript, SQL, Git/WSL workflows, modular architecture, and automated/race-tested verification.
-- **Salesforce & Automation:** Record-Triggered Flows, Apex, Lightning Web Components (LWC), data/security governance, and AI/prompt design.
-- **Business & Data Analysis:** Data extraction schemas, cross-border workflow mapping, UAT, requirements analysis, and clear technical documentation.
+## Featured Projects
+- **[Fault-Tolerant Distributed File Synchronisation System](projects/distributed-file-sync.md)** — 3-node Go/gRPC storage cluster with mTLS (SPIFFE), JWT RBAC, SHA-256 atomic writes, and anti-entropy gossip sync.
+- **[Programmable SDN & Enterprise SaaS Integration](projects/sdn-saas-integration.md)** — Intent-Based Networking telemetry pipeline integrating Mininet, Ryu (OpenFlow 1.3), PostgreSQL, and Salesforce workflows.
 
-## Featured Work
-- **6CC545 CW1 & CW2 System:** Built and verified a modular Go application and acceptance test suite with reproducible packaging and documentation.
-- **Salesforce & CRM Systems:** Streamlined operational workflows, migrated legacy automation to Flows, and enforced role/sharing security controls.
-- **AI & Underwriting Analysis:** Designed structured data schemas, mapped workflows across markets, and validated extraction accuracy.
+## Core Stack
+- **AI & CRM:** Agentforce, Prompt Builder, Einstein Trust Layer, Salesforce Flow, Apex, LWC, SOQL
+- **Engineering:** Go, Python, Java, JavaScript (ES6+), gRPC, REST/SOAP APIs, Docker, PostgreSQL
+- **Analysis & Compliance:** Schema Design, SQL, UAT, Gap Analysis, GDPR, MiFID II, Consumer Duty
+
+## Contact
+- **Email:** mahamud905@hotmail.com
+- **GitHub:** [mahamudi244-coder](https://github.com/mahamudi244-coder)
