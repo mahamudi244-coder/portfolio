@@ -1,3 +1,8 @@
+---
+title: "Curriculum Vitae — Mahamud Ismail"
+description: "Technical Analyst and Software Developer CV: 3x Salesforce Certified, AI underwriting schemas, Flow automation, and distributed systems."
+---
+
 # Mahamud Ismail
 
 London, UK | mahamud905@hotmail.com | 07555054610 | LinkedIn | GitHub

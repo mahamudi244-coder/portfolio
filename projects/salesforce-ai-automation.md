@@ -1,3 +1,8 @@
+---
+title: "Enterprise CRM Automation & AI Data Extraction Schemas"
+description: "AI underwriting data extraction schemas (98%+ precision) and legacy Process Builder to Flow migration (+20% throughput)."
+---
+
 # Enterprise CRM Automation & AI Data Extraction Schemas
 
 **Stack:** Salesforce (Sales Cloud, Flow Builder, Einstein), LLM Grounding, REST APIs, SQL

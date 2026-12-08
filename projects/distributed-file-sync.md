@@ -1,3 +1,8 @@
+---
+title: "Fault-Tolerant Distributed File Synchronisation System"
+description: "3-node Go/gRPC storage cluster with mTLS (SPIFFE), JWT RBAC, SHA-256 atomic writes, and anti-entropy gossip sync."
+---
+
 # Fault-Tolerant Distributed File Synchronisation System
 
 **Stack:** Go, gRPC, mTLS (SPIFFE), JWT RBAC, Docker Compose
