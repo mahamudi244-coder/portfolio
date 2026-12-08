@@ -62,3 +62,41 @@ body.dark-mode .top-nav {
   color: inherit;
   font-size: 0.85rem;
 }
+
+/* Dark mode: code blocks, inline code, and tables */
+body.dark-mode code {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+
+body.dark-mode pre {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 6px;
+}
+
+body.dark-mode pre code {
+  background-color: transparent;
+  padding: 0;
+}
+
+body.dark-mode table {
+  border-collapse: collapse;
+}
+
+body.dark-mode th,
+body.dark-mode td {
+  border-bottom: 1px solid #334155;
+  color: #e2e8f0;
+}
+
+body.dark-mode th {
+  color: #f8fafc;
+}
+
+body.dark-mode blockquote {
+  border-left-color: #334155;
+  color: #94a3b8;
+}
