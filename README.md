@@ -1,20 +1,31 @@
-# Mahamud Ismail — Technical Portfolio
+# Mahamud Ismail
+**Technical Business Analyst & Salesforce / AI Systems Developer**  
+London, UK · Bilingual (English & Norwegian)
 
-Technical Analyst and Software Developer based in London, UK. 3x Salesforce Certified (Administrator, Platform Developer I, AI Associate) with experience designing AI-driven data extraction schemas, Flow-led CRM automation, and distributed systems.
+Bridging enterprise CRM automation, AI data extraction, and full-stack software engineering across regulated FinTech and global insurance environments.
 
-## Curriculum Vitae
-- [View Full CV (Markdown)](cv/CV.md)
+[LinkedIn](https://www.linkedin.com/in/YOUR-LINKEDIN-HANDLE) · [GitHub](https://github.com/mahamudi244-coder) · [Email](mailto:YOUR-EMAIL) · [Download CV (PDF)](./assets/cv.pdf)
 
-## Featured Projects
-- **[Fault-Tolerant Distributed File Synchronisation System](projects/distributed-file-sync.md)** — 3-node Go/gRPC storage cluster with mTLS (SPIFFE), JWT RBAC, SHA-256 atomic writes, and anti-entropy gossip sync.
-- **[Programmable SDN & Enterprise SaaS Integration](projects/sdn-saas-integration.md)** — Intent-Based Networking telemetry pipeline integrating Mininet, Ryu (OpenFlow 1.3), PostgreSQL, and Salesforce workflows.
-- **[Enterprise CRM Automation & AI Data Extraction Schemas](projects/salesforce-ai-automation.md)** — AI underwriting schemas (98%+ precision) and Salesforce Process Builder-to-Flow migration (+20% throughput).
+---
 
-## Core Stack
-- **AI & CRM:** Agentforce, Prompt Builder, Einstein Trust Layer, Salesforce Flow, Apex, LWC, SOQL
-- **Engineering:** Go, Python, Java, JavaScript (ES6+), gRPC, REST/SOAP APIs, Docker, PostgreSQL
-- **Analysis & Compliance:** Schema Design, SQL, UAT, Gap Analysis, GDPR, MiFID II, Consumer Duty
+## Featured Case Studies
+* **[Distributed File Sync Engine](./projects/distributed-file-sync.html)** — Fault-tolerant file synchronization architecture.
+* **[SDN & SaaS Integration](./projects/sdn-saas-integration.html)** — Software-defined networking and SaaS API orchestration.
+* **[Enterprise CRM Automation & AI Data Extraction](./projects/salesforce-ai-automation.html)** — Global LLM underwriting schemas (98%+ precision) and Salesforce Flow/Einstein migration (+20% throughput).
 
-## Contact
-- **Email:** mahamud905@hotmail.com
-- **GitHub:** [mahamudi244-coder](https://github.com/mahamudi244-coder)
+---
+
+## Credentials & Education
+* **Salesforce Certified Platform Developer I (PDI)**
+* **Salesforce Certified Administrator (ADM-201)**
+* **Salesforce Certified AI Associate**
+* **BSc (Hons) in Information Technology & Computing** — University of Derby (2026)
+* **Foundation Degree in IT / Web Development** — Birkbeck, University of London (2025)
+
+---
+
+## Technical Stack
+* **CRM & Automation:** Salesforce (Sales Cloud, Flow Builder, Apex, LWC, SOQL, Einstein, Agentforce)
+* **AI & Data:** LLM Grounding, Data Extraction Schemas, SQL, Python
+* **Software & Web:** JavaScript (ES6+), Java, React, Node.js, REST/SOAP APIs
+* **Governance & Delivery:** GDPR, Consumer Duty, MiFID II, UAT, Agile/Scrum

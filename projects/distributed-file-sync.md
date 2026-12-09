@@ -5,6 +5,9 @@ image: "/assets/images/distributed-file-sync-og.png"
 image_alt: "Architecture overview of the 3-node Go/gRPC storage cluster"
 ---
 
+> *Source code available on [GitHub](https://github.com/mahamudi244-coder).*
+
+
 # Fault-Tolerant Distributed File Synchronisation System
 
 **Stack:** Go, gRPC, mTLS (SPIFFE), JWT RBAC, Docker Compose

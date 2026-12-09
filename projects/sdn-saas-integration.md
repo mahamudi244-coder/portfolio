@@ -3,6 +3,9 @@ title: "Programmable SDN & Enterprise SaaS Integration"
 description: "Intent-Based Networking telemetry pipeline integrating Mininet, Ryu (OpenFlow 1.3), PostgreSQL, and Salesforce workflows."
 ---
 
+> *Source code available on [GitHub](https://github.com/mahamudi244-coder).*
+
+
 # Programmable SDN & Enterprise SaaS Integration
 
 **Stack:** Python, Mininet, Ryu (OpenFlow 1.3), PostgreSQL, Salesforce
