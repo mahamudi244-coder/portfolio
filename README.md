@@ -4,7 +4,7 @@ London, UK · Bilingual (English & Norwegian)
 
 Bridging enterprise CRM automation, AI data extraction, and full-stack software engineering across regulated FinTech and global insurance environments.
 
-[LinkedIn](https://www.linkedin.com/in/YOUR-REAL-HANDLE) · [GitHub](https://github.com/mahamudi244-coder) · [Email](mailto:YOUR-REAL-EMAIL) · [Download CV (PDF)](https://drive.google.com/file/d/1wPvasgMgLMS3YFYQlytFbHSJ4hl9wFtH/view?usp=drivesdk)
+[LinkedIn](https://www.linkedin.com/in/mahamud-i-23a71225) · [GitHub](https://github.com/mahamudi244-coder) · [Email](mailto:mahamud905@hotmail.com) · [Download CV (PDF)](https://drive.google.com/file/d/1wPvasgMgLMS3YFYQlytFbHSJ4hl9wFtH/view?usp=drivesdk)
 
 ---
 
