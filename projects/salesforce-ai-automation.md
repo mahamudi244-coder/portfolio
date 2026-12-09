@@ -22,9 +22,10 @@ Two enterprise initiatives bridging declarative CRM automation and AI-driven doc
 
 ## System Architecture
 
-```mermaid
+<div class="mermaid">
 flowchart LR
-    Docs["Global Insurance Submissions (7 Markets)"] --> LLM["LLM Grounding & Extraction Schemas"]
+    Docs["Global Insurance Submissions (7 Markets)"] --> LLM["LLM Grounding &amp; Extraction Schemas"]
     LLM --> Audit["Benchmark Validation (98%+ Precision)"]
-    Legacy["Legacy Process Builders & 20 APIs"] --> Flow["Record-Triggered Flows & Einstein"]
-    Flow --> CRM["Salesforce Sales Cloud & Compliance Audit"]
+    Legacy["Legacy Process Builders &amp; 20 APIs"] --> Flow["Record-Triggered Flows &amp; Einstein"]
+    Flow --> CRM["Salesforce Sales Cloud &amp; Compliance Audit"]
+</div>
