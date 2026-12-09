@@ -19,3 +19,12 @@ Two enterprise initiatives bridging declarative CRM automation and AI-driven doc
 - **Problem:** Legacy Salesforce Process Builders created technical debt, slower record saves, and manual sales administration overhead in a regulated FinTech SaaS environment.
 - **Solution:** Architected a full migration to optimised **Record-Triggered Flows**, deployed **Salesforce Einstein** for automated data cleansing and lead scoring, and maintained API integrations across 20 third-party tools (including ZoomInfo and LinkedIn Sales Navigator).
 - **Outcome:** Increased operational throughput by **20%** and reduced manual sales administration time by **15%**, while maintaining strict role, profile, and permission set security compliance.
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    Docs["Global Insurance Submissions (7 Markets)"] --> LLM["LLM Grounding & Extraction Schemas"]
+    LLM --> Audit["Benchmark Validation (98%+ Precision)"]
+    Legacy["Legacy Process Builders & 20 APIs"] --> Flow["Record-Triggered Flows & Einstein"]
+    Flow --> CRM["Salesforce Sales Cloud & Compliance Audit"]
