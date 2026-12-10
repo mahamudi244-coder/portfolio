@@ -1,2 +1,5 @@
 cd ~/github-portfolio
 powershell.exe -command "Get-Clipboard" > index.html
+read -p "Paste your Web3Forms key and press Enter: " KEY
+sed -i "s/854c54d0-930e-42f5-9922-cbb8a6cd3f12/$KEY/g" index.html
+git add index.html && git commit -m "Add interactive chat assistant to portfolio" && git push
