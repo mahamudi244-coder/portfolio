@@ -4,7 +4,7 @@ London, UK · Bilingual (English & Norwegian)
 
 Bridging enterprise CRM automation, AI data extraction, and full-stack software engineering across regulated FinTech and global insurance environments.
 
-[LinkedIn](https://www.linkedin.com/in/mahamud-i-23a71225) · [GitHub](https://github.com/mahamudi244-coder) · [Email](mailto:mahamud905@hotmail.com) · [Download CV (PDF)](https://drive.google.com/file/d/1wPvasgMgLMS3YFYQlytFbHSJ4hl9wFtH/view?usp=drivesdk)
+[LinkedIn](https://www.linkedin.com/in/mahamud-i-23a71225) · [GitHub](https://github.com/mahamudi244-coder) · [Download CV (PDF)](https://drive.google.com/file/d/1wPvasgMgLMS3YFYQlytFbHSJ4hl9wFtH/view?usp=drivesdk)
 
 ---
 
@@ -29,3 +29,24 @@ Bridging enterprise CRM automation, AI data extraction, and full-stack software 
 * **AI & Data:** LLM Grounding, Data Extraction Schemas, SQL, Python
 * **Software & Web:** JavaScript (ES6+), Java, React, Node.js, REST/SOAP APIs
 * **Governance & Delivery:** GDPR, Consumer Duty, MiFID II, UAT, Agile/Scrum
+
+---
+
+## Contact Me
+
+<form action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
+  <input type="hidden" name="subject" value="New Portfolio Contact Message" />
+  <input type="checkbox" name="botcheck" style="display: none;" />
+
+  <label for="name">Name</label><br>
+  <input type="text" id="name" name="name" required style="width: 100%; max-width: 400px; margin-bottom: 10px;" /><br>
+
+  <label for="email">Email</label><br>
+  <input type="email" id="email" name="email" required style="width: 100%; max-width: 400px; margin-bottom: 10px;" /><br>
+
+  <label for="message">Message</label><br>
+  <textarea id="message" name="message" rows="4" required style="width: 100%; max-width: 400px; margin-bottom: 10px;"></textarea><br>
+
+  <button type="submit">Send Message</button>
+</form>

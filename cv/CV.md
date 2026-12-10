@@ -5,7 +5,7 @@ description: "Technical Analyst and Software Developer CV: 3x Salesforce Certifi
 
 # Mahamud Ismail
 
-London, UK | mahamud905@hotmail.com | 07555054610 | LinkedIn | GitHub
+London, UK | LinkedIn | GitHub
 
 ## Professional Summary
 Technical Analyst with 3x Salesforce certifications and hands-on experience designing AI-driven data extraction schemas, translating complex business requirements into structured technical frameworks, and bridging engineering teams with C-suite stakeholders across regulated FinTech and non-profit environments. Experienced with LLM grounding, Agentforce, and Flow-led automation. Fluent in English and Norwegian.
