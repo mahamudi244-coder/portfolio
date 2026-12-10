@@ -35,7 +35,7 @@ Bridging enterprise CRM automation, AI data extraction, and full-stack software 
 ## Contact Me
 
 <form action="https://api.web3forms.com/submit" method="POST">
-  <input type="hidden" name="access_key" value="PASTE_YOUR_KEY_HERE" />
+  <input type="hidden" name="access_key" value="854c54d0-930e-42f5-9922-cbb8a6cd3f12" />
   <input type="hidden" name="subject" value="New Portfolio Contact Message" />
   <input type="checkbox" name="botcheck" style="display: none;" />
 
