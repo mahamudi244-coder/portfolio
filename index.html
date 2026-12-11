@@ -177,6 +177,7 @@
       <div class="cta-row">
         <a class="btn btn-primary" href="#assistant">Ask My AI Assistant</a>
         <a class="btn btn-outline" href="#contact">Get in Touch</a>
+        <a class="btn btn-outline" href="https://drive.google.com/file/d/YOUR_CV_FILE_ID/view?usp=sharing" target="_blank" rel="noopener">View CV ↗</a>
         <a class="btn btn-outline" href="https://github.com/mahamudi244-coder" target="_blank" rel="noopener">GitHub Profile ↗</a>
       </div>
     </header>
@@ -355,15 +356,15 @@
             <form id="contactForm" onsubmit="handleContact(event)">
               <div>
                 <label for="name">Your Name</label>
-                <input id="name" type="text" required placeholder="Jane Doe" />
+                <input id="name" name="name" type="text" required placeholder="Jane Doe" />
               </div>
               <div>
                 <label for="email">Email Address</label>
-                <input id="email" type="email" required placeholder="jane@company.com" />
+                <input id="email" name="email" type="email" required placeholder="jane@company.com" />
               </div>
               <div>
                 <label for="topic">Topic</label>
-                <select id="topic">
+                <select id="topic" name="topic">
                   <option>Salesforce Delivery / Admin Role</option>
                   <option>AI / Business Analysis Role</option>
                   <option>Software / Automation Project</option>
@@ -372,7 +373,7 @@
               </div>
               <div>
                 <label for="message">Message</label>
-                <textarea id="message" rows="4" required placeholder="Tell me about the role or project..."></textarea>
+                <textarea id="message" name="message" rows="4" required placeholder="Tell me about the role or project..."></textarea>
               </div>
               <button class="btn btn-primary" type="submit">Send Message</button>
               <div class="form-status" id="formStatus"></div>
@@ -416,6 +417,9 @@
       if (t.includes('ai') || t.includes('cytora') || t.includes('underwriting') || t.includes('schema')) {
         return "At Cytora, Mahamud leads international AI underwriting rollouts across 7 global markets—designing data extraction schemas, mapping cross-border workflows, and validating AI extraction accuracy through UAT.";
       }
+      if (t.includes('cv') || t.includes('resume')) {
+        return "You can view Mahamud's CV using the View CV button at the top of the page: https://drive.google.com/file/d/YOUR_CV_FILE_ID/view?usp=sharing";
+      }
       if (t.includes('availab') || t.includes('hire') || t.includes('role') || t.includes('london') || t.includes('contact')) {
         return "He is based in London, UK, and open to Salesforce Delivery, Business Analysis, and AI/Systems roles. Use the Contact form right next to this chat to reach out directly!";
       }
@@ -441,13 +445,31 @@
       askAgent(val);
     }
 
-    function handleContact(e) {
+    async function handleContact(e) {
       e.preventDefault();
-      const name = document.getElementById('name').value.trim();
-      const topic = document.getElementById('topic').value;
+      const form = e.target;
       const status = document.getElementById('formStatus');
-      status.textContent = "Thanks, " + name + "! Your inquiry regarding '" + topic + "' has been recorded.";
-      e.target.reset();
+      const endpoint = "https://formspree.io/f/YOUR_FORM_ID";
+      if (endpoint.includes("YOUR_FORM_ID")) {
+        status.textContent = "Replace YOUR_FORM_ID in index.html with your Formspree endpoint to receive emails.";
+        return;
+      }
+      status.textContent = "Sending...";
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { "Accept": "application/json" }
+        });
+        if (res.ok) {
+          status.textContent = "Message sent! I will reply as soon as possible.";
+          form.reset();
+        } else {
+          status.textContent = "Could not send message. Please check your Formspree ID.";
+        }
+      } catch (err) {
+        status.textContent = "Network error while sending message.";
+      }
     }
   </script>
 </body>
