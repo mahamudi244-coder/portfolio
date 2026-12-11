@@ -1,1 +1,2 @@
-cd ~/github-portfolio && powershell.exe -NoProfile -Command "Get-Clipboard -Raw" | tr -d '\r' > index.html
+head -n 1 index.html && wc -l index.html
+git add index.html && git commit -m "Fix index.html" && git push
