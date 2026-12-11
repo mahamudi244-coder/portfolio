@@ -449,9 +449,9 @@
       e.preventDefault();
       const form = e.target;
       const status = document.getElementById('formStatus');
-      const endpoint = "https://formspree.io/f/xkjbjnlw";
-      if (endpoint.includes("xkjbjnlw")) {
-        status.textContent = "Replace xkjbjnlw in index.html with your Formspree endpoint to receive emails.";
+      const endpoint = "https://formspree.io/f/NEW_FORM_ID";
+      if (endpoint.includes("NEW_FORM_ID")) {
+        status.textContent = "Replace NEW_FORM_ID in index.html with your Formspree endpoint to receive emails.";
         return;
       }
       status.textContent = "Sending...";
