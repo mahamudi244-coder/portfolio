@@ -1,1 +1,1 @@
-cd ~/github-portfolio && powershell.exe -command "Get-Clipboard" > index.html && wc -l index.html
+cd ~/github-portfolio && powershell.exe -NoProfile -Command "Get-Clipboard -Raw" | tr -d '\r' > index.html && head -n 1 index.html && wc -l index.html
