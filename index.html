@@ -445,126 +445,51 @@
     }
 
     function getBotReply(q) {
-      const t = q.toLowerCase();
-      if (t.includes('ground') || t.includes('trust') || t.includes('fine-tun') || t.includes('finetun') || t.includes('hallucin')) {
-        return "Mahamud approaches AI systems with strict grounding, trust, and fine-tuning guardrails—structuring deterministic extraction schemas, validating outputs through UAT across 7 markets at Cytora, and enforcing governance, role/sharing access controls, and data privacy.";
+      const t = " " + q.toLowerCase().replace(/[^a-z0-9]+/g, " ") + " ";
+
+      if (t.includes(" ground ") || t.includes(" grounding ") || t.includes(" trust ") || t.includes(" fine tune ") || t.includes(" finetune ") || t.includes(" fine tuning ") || t.includes(" hallucination ")) {
+        return "Mahamud approaches AI systems with strict grounding, trust, and fine-tuning guardrails—designing deterministic data extraction schemas, validating accuracy through UAT across 7 global markets at Cytora, and enforcing Salesforce role/sharing governance and data privacy.";
       }
-      if (t.includes('php')) {
+      if (t.includes(" php ")) {
         return "Mahamud builds server-side web applications and backend logic with PHP, alongside Python, Go, Java, and Node.js.";
       }
-      if (t.includes('distributed')) {
-        return "He has hands-on experience with distributed systems, including building a Distributed File Sync service in Go/Python and designing fault-tolerant, cross-border data workflows.";
+      if (t.includes(" distributed ") || t.includes(" sync ") || t.includes(" replication ")) {
+        return "He has hands-on experience with distributed systems, including building a Distributed File Sync service in Go/Python and mapping fault-tolerant, cross-border data workflows.";
       }
-      if (t.includes('system analysis') || t.includes('analysis and design') || /sad/.test(t)) {
-        return "Mahamud applies System Analysis and Design principles daily—mapping cross-border workflows, designing data extraction schemas, and running UAT for enterprise AI and Salesforce rollouts.";
+      if (t.includes(" system analysis ") || t.includes(" analysis and design ") || t.includes(" sad ") || t.includes(" uat ") || t.includes(" schema ")) {
+        return "Mahamud applies System Analysis and Design principles daily—mapping cross-border workflows, designing data extraction schemas, and validating AI extraction accuracy through UAT.";
       }
-      if (t.includes('network') || t.includes('security')) {
-        return "His background in Network and Security covers SDN/SaaS network architecture simulations, GDPR-compliant role/sharing governance in Salesforce, and secure API integrations.";
+      if (t.includes(" network ") || t.includes(" security ") || t.includes(" sdn ") || t.includes(" gdpr ")) {
+        return "His background in Network and Security covers SDN/SaaS network architecture simulations, GDPR-compliant role and sharing governance in Salesforce, and secure API integrations.";
       }
-      if (t.includes('biometric')) {
-        return "Mahamud has studied Biometrics as part of his BSc (Hons) in Information Technology and Computing, focusing on identity verification, authentication systems, and security trade-offs.";
+      if (t.includes(" biometric ") || t.includes(" biometrics ") || t.includes(" authentication ")) {
+        return "Mahamud has studied Biometrics as part of his BSc (Hons) in Information Technology and Computing, covering identity verification, authentication trade-offs, and security.";
       }
-      if (t.includes('information technology') || /it/.test(t)) {
-        return "He holds a Foundation Degree in IT / Web Development (Birkbeck) and is completing a BSc (Hons) in Information Technology and Computing (University of Derby), combining theory with enterprise Salesforce and AI delivery.";
+      if (t.includes(" information technology ") || t.includes(" it ") || t.includes(" computing ")) {
+        return "He holds a Foundation Degree in IT / Web Development (Birkbeck) and is completing a BSc (Hons) in Information Technology and Computing (University of Derby), combining academic foundations with enterprise Salesforce and AI delivery.";
       }
-      if (t.includes('cert') || t.includes('salesforce') || t.includes('pd1') || t.includes('admin')) {
-        return "Mahamud holds 3 Salesforce certifications: Platform Developer I (PD1), Administrator (ADM-201), and AI Associate. He has hands-on experience with Apex, LWC, Flow Builder, Sales/Service Cloud, NPSP, and Einstein.";
+      if (t.includes(" cert ") || t.includes(" certifications ") || t.includes(" salesforce ") || t.includes(" pd1 ") || t.includes(" admin ") || t.includes(" delivery ")) {
+        return "Mahamud holds 3 Salesforce certifications: Platform Developer I (PD1), Administrator (ADM-201), and AI Associate, with hands-on experience in Apex, LWC, Flow Builder, Sales/Service Cloud, NPSP, and Einstein.";
       }
-      if (t.includes('language') || t.includes('code') || t.includes('python') || /go/.test(t) || t.includes('java')) {
+      if (t.includes(" language ") || t.includes(" languages ") || t.includes(" code ") || t.includes(" python ") || t.includes(" go ") || t.includes(" java ") || t.includes(" javascript ") || t.includes(" sql ")) {
         return "He codes in Python, Go, Java, PHP, JavaScript (ES6+), Apex, SOQL, SQL, and HTML5/CSS3, and builds with React, Node.js, REST/SOAP APIs, and Git.";
       }
-      if (/ai/.test(t) || t.includes('cytora') || t.includes('underwriting') || t.includes('schema')) {
+      if (t.includes(" ai ") || t.includes(" cytora ") || t.includes(" underwriting ") || t.includes(" llm ")) {
         return "At Cytora, Mahamud leads international AI underwriting rollouts across 7 global markets—designing data extraction schemas, mapping cross-border workflows, and validating AI extraction accuracy through UAT.";
       }
-      if (t.includes('cv') || t.includes('resume')) {
+      if (t.includes(" cv ") || t.includes(" resume ")) {
         return "You can view Mahamud's CV using the View CV button at the top of the page: cv/Mahamud_Ismail_CV.pdf";
       }
-      if (t.includes('availab') || t.includes('hire') || t.includes('role') || t.includes('london') || t.includes('contact')) {
+      if (t.includes(" availab ") || t.includes(" hire ") || t.includes(" role ") || t.includes(" london ") || t.includes(" contact ") || t.includes(" jpmorgan ") || t.includes(" jp morgan ")) {
         return "He is based in London, UK, and open to Salesforce Delivery, Business Analysis, and AI/Systems roles. Use the Contact form right next to this chat to reach out directly!";
       }
-      if (t.includes('derby') || t.includes('project') || t.includes('diagram') || t.includes('sdn') || t.includes('sync')) {
+      if (t.includes(" derby ") || t.includes(" project ") || t.includes(" projects ") || t.includes(" diagram ")) {
         return "At the University of Derby (BSc Hons IT & Computing), Mahamud built a Distributed File Sync service in Go/Python, simulated SDN/SaaS network architectures, and authored a 5,000-word research project on AI & Salesforce governance.";
       }
-      if (t.includes('education') || t.includes('degree') || t.includes('university')) {
+      if (t.includes(" education ") || t.includes(" degree ") || t.includes(" university ") || t.includes(" birkbeck ")) {
         return "He holds a Foundation Degree in IT / Web Development from Birkbeck, University of London, and is completing a BSc (Hons) in Information Technology and Computing at the University of Derby.";
       }
       return "Great question! Mahamud specializes in Salesforce Delivery (PD1, Admin, AI Associate), AI underwriting schemas, grounding/trust/fine-tuning, and full-stack engineering (Python, Go, Java, PHP, JS). Try asking about his certs, modules, or AI work!";
-    }
-      if (t.includes('distributed')) {
-        return "He has hands-on experience with distributed systems, including building a Distributed File Sync service in Go/Python and designing fault-tolerant, cross-border data workflows.";
-      }
-      if (t.includes('system analysis') || t.includes('analysis and design') || /sad/.test(t)) {
-        return "Mahamud applies System Analysis and Design principles daily—mapping cross-border workflows, designing data extraction schemas, and running UAT for enterprise AI and Salesforce rollouts.";
-      }
-      if (t.includes('network') || t.includes('security')) {
-        return "His background in Network and Security covers SDN/SaaS network architecture simulations, GDPR-compliant role/sharing governance in Salesforce, and secure API integrations.";
-      }
-      if (t.includes('biometric')) {
-        return "Mahamud has studied Biometrics as part of his BSc (Hons) in Information Technology and Computing, focusing on identity verification, authentication systems, and security trade-offs.";
-      }
-      if (t.includes('information technology') || /it/.test(t)) {
-        return "He holds a Foundation Degree in IT / Web Development (Birkbeck) and is completing a BSc (Hons) in Information Technology and Computing (University of Derby), combining theory with enterprise Salesforce and AI delivery.";
-      }
-      if (t.includes('cert') || t.includes('salesforce') || t.includes('pd1') || t.includes('admin')) {
-        return "Mahamud holds 3 Salesforce certifications: Platform Developer I (PD1), Administrator (ADM-201), and AI Associate. He has hands-on experience with Apex, LWC, Flow Builder, Sales/Service Cloud, NPSP, and Einstein.";
-      }
-      if (t.includes('language') || t.includes('code') || t.includes('python') || /go/.test(t) || t.includes('java')) {
-        return "He codes in Python, Go, Java, PHP, JavaScript (ES6+), Apex, SOQL, SQL, and HTML5/CSS3, and builds with React, Node.js, REST/SOAP APIs, and Git.";
-      }
-      if (/ai/.test(t) || t.includes('cytora') || t.includes('underwriting') || t.includes('schema')) {
-        return "At Cytora, Mahamud leads international AI underwriting rollouts across 7 global markets—designing data extraction schemas, mapping cross-border workflows, and validating AI extraction accuracy through UAT.";
-      }
-      if (t.includes('cv') || t.includes('resume')) {
-        return "You can view Mahamud's CV using the View CV button at the top of the page: cv/Mahamud_Ismail_CV.pdf";
-      }
-      if (t.includes('availab') || t.includes('hire') || t.includes('role') || t.includes('london') || t.includes('contact')) {
-        return "He is based in London, UK, and open to Salesforce Delivery, Business Analysis, and AI/Systems roles. Use the Contact form right next to this chat to reach out directly!";
-      }
-      if (t.includes('derby') || t.includes('project') || t.includes('diagram') || t.includes('sdn') || t.includes('sync')) {
-        return "At the University of Derby (BSc Hons IT & Computing), Mahamud built a Distributed File Sync service in Go/Python, simulated SDN/SaaS network architectures, and authored a 5,000-word research project on AI & Salesforce governance.";
-      }
-      if (t.includes('education') || t.includes('degree') || t.includes('university')) {
-        return "He holds a Foundation Degree in IT / Web Development from Birkbeck, University of London, and is completing a BSc (Hons) in Information Technology and Computing at the University of Derby.";
-      }
-      return "Great question! Mahamud specializes in Salesforce Delivery (PD1, Admin, AI Associate), AI Underwriting Schemas, and full-stack engineering (Python, Go, Java, PHP, JS). Try asking about his certs, modules, or AI work!";
-    }
-      if (t.includes('language') || t.includes('code') || t.includes('python') || t.includes('go') || t.includes('java')) {
-        return "He codes in Python, Go, Java, PHP, JavaScript (ES6+), Apex, SOQL, SQL, and HTML5/CSS3, and builds with React, Node.js, REST/SOAP APIs, and Git.";
-      }
-      if (t.includes('ai') || t.includes('cytora') || t.includes('underwriting') || t.includes('schema')) {
-        return "At Cytora, Mahamud leads international AI underwriting rollouts across 7 global markets—designing data extraction schemas, mapping cross-border workflows, and validating AI extraction accuracy through UAT.";
-      }
-      if (t.includes('cv') || t.includes('resume')) {
-        return "You can view Mahamud's CV using the View CV button at the top of the page: cv/Mahamud_Ismail_CV.pdf";
-      }
-      if (t.includes('availab') || t.includes('hire') || t.includes('role') || t.includes('london') || t.includes('contact')) {
-        return "He is based in London, UK, and open to Salesforce Delivery, Business Analysis, and AI/Systems roles. Use the Contact form right next to this chat to reach out directly!";
-      }
-      if (t.includes('derby') || t.includes('project') || t.includes('diagram') || t.includes('sdn') || t.includes('sync')) {
-        return "At the University of Derby (BSc Hons IT & Computing), Mahamud built a Distributed File Sync service in Go/Python, simulated SDN/SaaS network architectures, and authored a 5,000-word research project on AI & Salesforce governance.";
-      }
-      if (t.includes('education') || t.includes('degree') || t.includes('university')) {
-        return "He holds a Foundation Degree in IT / Web Development from Birkbeck, University of London, and is completing a BSc (Hons) in Information Technology and Computing at the University of Derby.";
-      }
-      if (t.includes('php')) {
-        return "Mahamud builds server-side web applications and backend logic with PHP, alongside Python, Go, Java, and Node.js.";
-      }
-      if (t.includes('distributed')) {
-        return "He has hands-on experience with distributed systems, including building a Distributed File Sync service in Go/Python and designing fault-tolerant, cross-border data workflows.";
-      }
-      if (t.includes('system analysis') || t.includes('analysis and design') || t.includes('sad')) {
-        return "Mahamud applies System Analysis and Design principles daily—mapping cross-border workflows, designing data extraction schemas, and running UAT for enterprise AI and Salesforce rollouts.";
-      }
-      if (t.includes('network') || t.includes('security')) {
-        return "His background in Network and Security covers SDN/SaaS network architecture simulations, GDPR-compliant role/sharing governance in Salesforce, and secure API integrations.";
-      }
-      if (t.includes('biometric')) {
-        return "Mahamud has studied Biometrics as part of his BSc (Hons) in Information Technology and Computing, focusing on identity verification, authentication systems, and security trade-offs.";
-      }
-      if (t.includes('information technology') || t === 'it' || t.includes(' it ')) {
-        return "He holds a Foundation Degree in IT / Web Development (Birkbeck) and is completing a BSc (Hons) in Information Technology and Computing (University of Derby), combining theory with enterprise Salesforce and AI delivery.";
-      }
-      return "Great question! Mahamud specializes in Salesforce Delivery (PD1, Admin, AI Associate), AI Underwriting Schemas, and full-stack engineering (Python, Go, Java, JS). Try asking about his certs, languages, or AI work!";
     }
 
     function askAgent(text) {
