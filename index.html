@@ -1,2 +1,1 @@
-head -n 1 index.html && wc -l index.html
-git add index.html && git commit -m "Fix index.html" && git push
+cd ~/github-portfolio && read -p "1) Click Copy on the HTML Code tab, then press ENTER here..." && powershell.exe -NoProfile -Command "Get-Clipboard -Raw" | tr -d '\r' > index.html && head -n 1 index.html && wc -l index.html && git add index.html && git commit -m "Update index.html" && git push
