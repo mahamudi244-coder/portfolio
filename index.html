@@ -151,6 +151,27 @@
     .agent-input-row input { flex: 1; }
 
     footer { text-align: center; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+  
+    .modules-tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.25rem; }
+    .module-tab {
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 0.55rem 1rem; border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+    .module-tab:hover, .module-tab.active {
+      background: rgba(56, 189, 248, 0.12); color: var(--accent); border-color: var(--accent);
+    }
+    .module-panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.5rem; transition: opacity 0.2s ease;
+    }
+    .module-panel h3 { margin-top: 0; color: var(--text); }
+    .module-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+    .module-tag {
+      background: rgba(129, 140, 248, 0.12); color: var(--accent-2);
+      padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.8rem;
+    }
+
   </style>
 </head>
 <body>
@@ -323,6 +344,22 @@
     </section>
 
     <!-- Interactive Assistant + Contact Form -->
+    
+    <!-- Interactive Technical Modules -->
+    <section id="modules" style="margin: 3.5rem 0;">
+      <h2>Interactive Technical Modules</h2>
+      <p style="color: var(--muted); margin-bottom: 1.25rem;">Select a domain to explore key concepts, practical applications, or query the AI Assistant.</p>
+      <div class="modules-tabs" id="moduleTabs">
+        <button class="module-tab active" onclick="selectModule('php', this)">PHP</button>
+        <button class="module-tab" onclick="selectModule('distributed', this)">Distributed Systems</button>
+        <button class="module-tab" onclick="selectModule('sad', this)">System Analysis &amp; Design</button>
+        <button class="module-tab" onclick="selectModule('security', this)">Network &amp; Security</button>
+        <button class="module-tab" onclick="selectModule('biometrics', this)">Biometrics</button>
+        <button class="module-tab" onclick="selectModule('it', this)">Information Technology</button>
+      </div>
+      <div class="module-panel" id="modulePanel"></div>
+    </section>
+
     <section id="assistant">
       <div class="grid-2">
         <div>
@@ -471,6 +508,59 @@
         status.textContent = "Network error while sending message.";
       }
     }
+  
+    const modulesData = {
+      php: {
+        title: "PHP & Server-Side Web Engineering",
+        desc: "Building dynamic, database-driven web applications, RESTful endpoints, and secure form/session handling.",
+        tags: ["PHP 8+", "PDO / MySQL", "MVC Pattern", "REST APIs", "Session Security"],
+        query: "Tell me about Mahamud's PHP experience"
+      },
+      distributed: {
+        title: "Distributed Systems",
+        desc: "Designing fault-tolerant, concurrent services—including a Distributed File Sync service in Go/Python and cross-border data pipelines.",
+        tags: ["Concurrency", "Go & Python", "Replication", "Fault Tolerance", "Eventual Consistency"],
+        query: "Tell me about Mahamud's distributed systems work"
+      },
+      sad: {
+        title: "System Analysis & Design",
+        desc: "Translating business requirements into data extraction schemas, UML/workflow diagrams, and UAT plans for enterprise AI and Salesforce rollouts.",
+        tags: ["UML & Workflows", "Schema Design", "UAT", "Agile / Waterfall", "Requirements Engineering"],
+        query: "How does Mahamud apply system analysis and design?"
+      },
+      security: {
+        title: "Network & Security",
+        desc: "Simulating SDN/SaaS network architectures, enforcing GDPR-compliant Salesforce role/sharing rules, and securing API integrations.",
+        tags: ["SDN / SaaS", "GDPR Compliance", "RBAC & Sharing", "TLS / API Auth", "Threat Modeling"],
+        query: "What is Mahamud's network and security background?"
+      },
+      biometrics: {
+        title: "Biometrics & Identity Verification",
+        desc: "Studying physiological and behavioral authentication systems, FAR/FRR trade-offs, and secure identity verification.",
+        tags: ["Authentication", "FAR / FRR", "Identity Verification", "Liveness Detection", "Privacy"],
+        query: "Tell me about Mahamud's biometrics knowledge"
+      },
+      it: {
+        title: "Information Technology",
+        desc: "Combining a Birkbeck Foundation Degree in IT/Web Development with a BSc (Hons) in IT & Computing (University of Derby) and enterprise delivery.",
+        tags: ["BSc (Hons) IT", "Enterprise Systems", "Cloud & SaaS", "Full-Stack", "Salesforce"],
+        query: "Tell me about Mahamud's Information Technology background"
+      }
+    };
+
+    function selectModule(key, btn) {
+      document.querySelectorAll('.module-tab').forEach(t => t.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const m = modulesData[key];
+      document.getElementById('modulePanel').innerHTML = `
+        <h3>${m.title}</h3>
+        <p style="color: var(--muted); line-height: 1.6;">${m.desc}</p>
+        <div class="module-tags">${m.tags.map(t => `<span class="module-tag">${t}</span>`).join('')}</div>
+        <button class="btn btn-outline" onclick="askAgent('${m.query}'); document.getElementById('assistant').scrollIntoView({behavior:'smooth'});">Ask AI Assistant →</button>
+      `;
+    }
+    selectModule('php', document.querySelector('.module-tab'));
+
   </script>
 </body>
 </html>
