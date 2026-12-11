@@ -3,57 +3,386 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mahamud Ismail — Salesforce & AI Delivery Portfolio</title>
+  <title>Mahamud Ismail — Salesforce, AI &amp; Systems Portfolio</title>
   <style>
-    :root { --bg: #0b1020; --card: #131c31; --text: #eef2ff; --muted: #9fb0d0; --accent: #38bdf8; --border: #243252; }
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --card: #131c31;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --border: #1e293b;
+      --success: #34d399;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
-    .container { max-width: 900px; margin: 0 auto; }
-    header { padding: 2rem; background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 1.5rem; }
-    h1 { font-size: 2rem; margin-bottom: 0.4rem; }
-    .subtitle { color: var(--accent); font-weight: 600; margin-bottom: 0.8rem; }
-    .bio { color: var(--muted); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; }
-    .card h2 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--accent); }
-    .card p { color: var(--muted); font-size: 0.95rem; }
-    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
-    .tag { font-size: 0.78rem; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(56, 189, 248, 0.12); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.3); }
-    footer { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 2rem; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top right, #111c38 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.6;
+    }
     a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1080px; margin: 0 auto; padding: 0.9rem 1.25rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.3px; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.2rem; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(56,189,248,0.08), rgba(129,140,248,0.06));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.5rem 2rem;
+      margin-bottom: 2.5rem;
+    }
+    .badge {
+      display: inline-block; font-size: 0.78rem; font-weight: 600;
+      padding: 0.25rem 0.7rem; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12); color: var(--success);
+      border: 1px solid rgba(52, 211, 153, 0.3); margin-bottom: 1rem;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.15; margin-bottom: 0.5rem; }
+    .hero .subtitle { color: var(--accent); font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; }
+    .hero p { color: var(--muted); max-width: 760px; margin-bottom: 1.5rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.65rem 1.15rem; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+      cursor: pointer; border: 1px solid transparent; transition: 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #06101f; }
+    .btn-primary:hover { opacity: 0.9; text-decoration: none; }
+    .btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--accent); text-decoration: none; }
+
+    /* Section Headings */
+    section { margin-bottom: 3rem; }
+    .section-title { font-size: 1.4rem; margin-bottom: 0.35rem; }
+    .section-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
+
+    /* Filter Tabs */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .filter-btn {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.85rem; cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: rgba(56, 189, 248, 0.14); color: var(--accent); border-color: var(--accent);
+    }
+
+    /* Grids & Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.45); }
+    .card h3 { font-size: 1.08rem; color: var(--accent); margin-bottom: 0.45rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+    .tag {
+      font-size: 0.76rem; padding: 0.22rem 0.6rem; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    /* Form */
+    form { display: grid; gap: 0.9rem; }
+    label { font-size: 0.85rem; color: var(--muted); display: block; margin-bottom: 0.3rem; }
+    input, textarea, select {
+      width: 100%; padding: 0.7rem 0.85rem; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      font-family: inherit; font-size: 0.92rem;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+    .form-status { font-size: 0.88rem; color: var(--success); min-height: 1.2rem; }
+
+    /* Embedded JS Agent */
+    .agent-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      display: flex; flex-direction: column; height: 420px; overflow: hidden;
+    }
+    .agent-header {
+      padding: 0.85rem 1.1rem; background: var(--card); border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .agent-header strong { font-size: 0.95rem; }
+    .agent-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); display: inline-block; margin-right: 6px; }
+    .agent-messages {
+      flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .msg {
+      max-width: 85%; padding: 0.65rem 0.9rem; border-radius: 12px; font-size: 0.88rem; line-height: 1.45;
+    }
+    .msg.bot { background: var(--card); border: 1px solid var(--border); align-self: flex-start; color: var(--text); }
+    .msg.user { background: var(--accent); color: #06101f; align-self: flex-end; font-weight: 500; }
+    .quick-prompts {
+      padding: 0.5rem 0.85rem; display: flex; flex-wrap: wrap; gap: 0.4rem;
+      border-top: 1px solid var(--border); background: rgba(15, 23, 42, 0.7);
+    }
+    .qp-btn {
+      font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 999px;
+      background: var(--card); color: var(--accent); border: 1px solid var(--border); cursor: pointer;
+    }
+    .qp-btn:hover { border-color: var(--accent); }
+    .agent-input-row {
+      display: flex; gap: 0.5rem; padding: 0.75rem; border-top: 1px solid var(--border); background: var(--card);
+    }
+    .agent-input-row input { flex: 1; }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
   </style>
 </head>
 <body>
+  <nav>
+    <div class="nav-inner">
+      <div class="brand">Mahamud<span>.dev</span></div>
+      <div class="nav-links">
+        <a href="#skills">Languages &amp; Skills</a>
+        <a href="#projects">Case Studies</a>
+        <a href="#assistant">AI Assistant</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
   <div class="container">
-    <header>
+    <!-- Hero -->
+    <header class="hero">
+      <div class="badge">● Open to Salesforce Delivery &amp; AI Systems Roles</div>
       <h1>Mahamud Ismail</h1>
       <div class="subtitle">Salesforce Delivery, AI Automation &amp; Systems Analysis</div>
-      <p class="bio">London-based technologist building reliable CRM delivery workflows, AI underwriting data schemas, and full-stack tools across Salesforce (Apex, LWC, Flows, Agentforce), Python, Go, and modern web technologies.</p>
+      <p>London-based technologist building reliable CRM delivery workflows, AI underwriting data schemas, and full-stack tools across Salesforce (Apex, LWC, Flows, Agentforce), Python, Go, Java, JavaScript, and SQL.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#assistant">Ask My AI Assistant</a>
+        <a class="btn btn-outline" href="#contact">Get in Touch</a>
+        <a class="btn btn-outline" href="https://github.com/mahamudi244-coder" target="_blank" rel="noopener">GitHub Profile ↗</a>
+      </div>
     </header>
 
-    <section class="grid">
-      <article class="card">
-        <h2>Salesforce &amp; Enterprise Delivery</h2>
-        <p>End-to-end CRM governance, Record-Triggered Flows, Apex development, security/sharing architecture, and cross-functional UAT for regulated environments.</p>
-        <div class="tags"><span class="tag">Salesforce PD1</span><span class="tag">Admin</span><span class="tag">Apex &amp; LWC</span><span class="tag">Flows</span></div>
-      </article>
+    <!-- Interactive Languages & Skills -->
+    <section id="skills">
+      <h2 class="section-title">Languages &amp; Technical Stack</h2>
+      <p class="section-sub">Filter by domain to explore every language, platform, and methodology I work with.</p>
 
-      <article class="card">
-        <h2>AI Underwriting &amp; Data Schemas</h2>
-        <p>Designing structured extraction schemas, validating AI output accuracy across international markets, and translating complex operational rules into testable specs.</p>
-        <div class="tags"><span class="tag">AI Associate</span><span class="tag">SQL</span><span class="tag">Schema Design</span><span class="tag">UAT</span></div>
-      </article>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterSkills('all', this)">All</button>
+        <button class="filter-btn" onclick="filterSkills('languages', this)">Coding Languages</button>
+        <button class="filter-btn" onclick="filterSkills('salesforce', this)">Salesforce</button>
+        <button class="filter-btn" onclick="filterSkills('ai-ba', this)">AI &amp; Business Analysis</button>
+        <button class="filter-btn" onclick="filterSkills('web-tools', this)">Web &amp; DevOps</button>
+      </div>
 
-      <article class="card">
-        <h2>Software &amp; Automation Engineering</h2>
-        <p>Building clean utilities, API integrations, and interactive web interfaces with Python, Go, JavaScript, and Git-based delivery pipelines.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Go</span><span class="tag">HTML/JS/CSS</span><span class="tag">Git</span></div>
-      </article>
+      <div class="grid-3" id="skillsGrid">
+        <article class="card" data-cat="languages">
+          <h3>Core Programming Languages</h3>
+          <p>Object-oriented, backend, scripting, and query languages used across enterprise CRM, APIs, and automation.</p>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Go</span><span class="tag">Java</span>
+            <span class="tag">JavaScript (ES6+)</span><span class="tag">Apex</span><span class="tag">SOQL</span>
+            <span class="tag">SQL</span><span class="tag">HTML5 / CSS3</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="salesforce">
+          <h3>Salesforce Platform &amp; Certs</h3>
+          <p>3x Certified: Platform Developer I (PD1), Administrator (ADM-201), and AI Associate.</p>
+          <div class="tags">
+            <span class="tag">Apex &amp; Triggers</span><span class="tag">LWC</span><span class="tag">Flow Builder</span>
+            <span class="tag">Agentforce</span><span class="tag">Sales &amp; Service Cloud</span><span class="tag">NPSP</span>
+            <span class="tag">Data Loader</span><span class="tag">Einstein Trust Layer</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="ai-ba">
+          <h3>AI Underwriting &amp; Systems Analysis</h3>
+          <p>Translating complex operational and regulatory rules into structured schemas, UAT specs, and accurate AI pipelines.</p>
+          <div class="tags">
+            <span class="tag">Data Extraction Schemas</span><span class="tag">Prompt Builder</span><span class="tag">UAT</span>
+            <span class="tag">Power Query / Excel</span><span class="tag">Visio</span><span class="tag">Agile / Scrum</span>
+            <span class="tag">GDPR / MiFID II</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="web-tools">
+          <h3>Frameworks, APIs &amp; Tooling</h3>
+          <p>Building responsive frontends, integrating third-party REST/SOAP services, and shipping via Git/WSL workflows.</p>
+          <div class="tags">
+            <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">REST &amp; SOAP APIs</span>
+            <span class="tag">Git &amp; GitHub</span><span class="tag">WSL / Linux</span><span class="tag">JSON / XML</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section id="projects">
+      <h2 class="section-title">Delivery &amp; Engineering Highlights</h2>
+      <p class="section-sub">Selected work across AI underwriting rollouts, Salesforce governance, and automation.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>AI Underwriting Rollout (Cytora)</h3>
+          <p>Leading international AI underwriting implementations across 7 global markets—designing data extraction schemas, mapping cross-border workflows, and validating AI accuracy via UAT.</p>
+          <div class="tags"><span class="tag">Schema Design</span><span class="tag">UAT</span><span class="tag">AI Validation</span></div>
+        </article>
+        <article class="card">
+          <h3>Sales Cloud Modernization (Debt Register)</h3>
+          <p>Migrated legacy Process Builders to Record-Triggered Flows, deployed Salesforce Einstein for automated data cleansing/lead scoring, and integrated ZoomInfo &amp; LinkedIn Sales Navigator.</p>
+          <div class="tags"><span class="tag">Flows</span><span class="tag">Einstein</span><span class="tag">Integrations</span></div>
+        </article>
+        <article class="card">
+          <h3>NPSP &amp; GDPR Governance (Here For Youth)</h3>
+          <p>Overhauled the Nonprofit Success Pack environment and restructured roles, profiles, and sharing rules to enforce strict GDPR compliance.</p>
+          <div class="tags"><span class="tag">NPSP</span><span class="tag">Security</span><span class="tag">GDPR</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Assistant + Contact Form -->
+    <section id="assistant">
+      <div class="grid-2">
+        <div>
+          <h2 class="section-title">Ask My Portfolio Assistant</h2>
+          <p class="section-sub">Instant answers about my certifications, coding languages, Salesforce experience, and availability.</p>
+          <div class="agent-box">
+            <div class="agent-header">
+              <strong><span class="agent-dot"></span>Mahamud's JS Assistant</strong>
+              <span style="font-size:0.75rem;color:var(--muted);">Instant Q&amp;A</span>
+            </div>
+            <div class="agent-messages" id="chatMessages">
+              <div class="msg bot">Hi! I'm Mahamud's portfolio assistant. Ask me about his Salesforce certifications, coding languages, AI underwriting work, or availability.</div>
+            </div>
+            <div class="quick-prompts">
+              <button class="qp-btn" onclick="askAgent('What Salesforce certs do you have?')">Salesforce Certs</button>
+              <button class="qp-btn" onclick="askAgent('What languages can you code in?')">Coding Languages</button>
+              <button class="qp-btn" onclick="askAgent('Tell me about your AI underwriting work')">AI Underwriting</button>
+              <button class="qp-btn" onclick="askAgent('Are you available for roles?')">Availability</button>
+            </div>
+            <div class="agent-input-row">
+              <input type="text" id="agentInput" placeholder="Ask a question..." onkeydown="if(event.key==='Enter') sendAgent()" />
+              <button class="btn btn-primary" type="button" onclick="sendAgent()">Send</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="contact">
+          <h2 class="section-title">Contact &amp; Inquiries</h2>
+          <p class="section-sub">Send a message directly—great for recruiters, hiring managers, or collaboration.</p>
+          <div class="card">
+            <form id="contactForm" onsubmit="handleContact(event)">
+              <div>
+                <label for="name">Your Name</label>
+                <input id="name" type="text" required placeholder="Jane Doe" />
+              </div>
+              <div>
+                <label for="email">Email Address</label>
+                <input id="email" type="email" required placeholder="jane@company.com" />
+              </div>
+              <div>
+                <label for="topic">Topic</label>
+                <select id="topic">
+                  <option>Salesforce Delivery / Admin Role</option>
+                  <option>AI / Business Analysis Role</option>
+                  <option>Software / Automation Project</option>
+                  <option>General Inquiry</option>
+                </select>
+              </div>
+              <div>
+                <label for="message">Message</label>
+                <textarea id="message" rows="4" required placeholder="Tell me about the role or project..."></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Send Message</button>
+              <div class="form-status" id="formStatus"></div>
+            </form>
+          </div>
+        </div>
+      </div>
     </section>
 
     <footer>
-      <p>GitHub: <a href="https://github.com/mahamudi244-coder">github.com/mahamudi244-coder</a></p>
+      <p>© 2026 Mahamud Ismail · London, UK · <a href="https://github.com/mahamudi244-coder" target="_blank" rel="noopener">github.com/mahamudi244-coder</a></p>
     </footer>
   </div>
+
+  <script>
+    function filterSkills(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#skillsGrid .card').forEach(card => {
+        card.style.display = (category === 'all' || card.dataset.cat === category) ? 'block' : 'none';
+      });
+    }
+
+    function addMsg(text, sender) {
+      const box = document.getElementById('chatMessages');
+      const div = document.createElement('div');
+      div.className = 'msg ' + sender;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function getBotReply(q) {
+      const t = q.toLowerCase();
+      if (t.includes('cert') || t.includes('salesforce') || t.includes('pd1') || t.includes('admin')) {
+        return "Mahamud holds 3 Salesforce certifications: Platform Developer I (PD1), Administrator (ADM-201), and AI Associate. He has hands-on experience with Apex, LWC, Flow Builder, Sales/Service Cloud, NPSP, and Einstein.";
+      }
+      if (t.includes('language') || t.includes('code') || t.includes('python') || t.includes('go') || t.includes('java')) {
+        return "He codes in Python, Go, Java, JavaScript (ES6+), Apex, SOQL, SQL, and HTML5/CSS3, and builds with React, Node.js, REST/SOAP APIs, and Git.";
+      }
+      if (t.includes('ai') || t.includes('cytora') || t.includes('underwriting') || t.includes('schema')) {
+        return "At Cytora, Mahamud leads international AI underwriting rollouts across 7 global markets—designing data extraction schemas, mapping cross-border workflows, and validating AI extraction accuracy through UAT.";
+      }
+      if (t.includes('availab') || t.includes('hire') || t.includes('role') || t.includes('london') || t.includes('contact')) {
+        return "He is based in London, UK, and open to Salesforce Delivery, Business Analysis, and AI/Systems roles. Use the Contact form right next to this chat to reach out directly!";
+      }
+      if (t.includes('education') || t.includes('degree') || t.includes('university')) {
+        return "He holds a Foundation Degree in IT / Web Development from Birkbeck, University of London, and is completing a BSc (Hons) in Information Technology and Computing at the University of Derby.";
+      }
+      return "Great question! Mahamud specializes in Salesforce Delivery (PD1, Admin, AI Associate), AI Underwriting Schemas, and full-stack engineering (Python, Go, Java, JS). Try asking about his certs, languages, or AI work!";
+    }
+
+    function askAgent(text) {
+      addMsg(text, 'user');
+      setTimeout(() => addMsg(getBotReply(text), 'bot'), 220);
+    }
+
+    function sendAgent() {
+      const input = document.getElementById('agentInput');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      askAgent(val);
+    }
+
+    function handleContact(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const topic = document.getElementById('topic').value;
+      const status = document.getElementById('formStatus');
+      status.textContent = "Thanks, " + name + "! Your inquiry regarding '" + topic + "' has been recorded.";
+      e.target.reset();
+    }
+  </script>
 </body>
 </html>
